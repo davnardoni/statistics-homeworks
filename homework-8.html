@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="Statistics Homework 7 - Correlation and Regression">
+
+  <title>Homework 8 | Statistics</title>
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
+  <script src="assets/js/homework-8.js" defer></script>
+</head>
+
+<body class="page-homework-8">
+
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="homework-1.html">Homework 1.1</a>
+        <a href="homework-2.html">Homework 1.2</a>
+        <a href="homework-2true.html">Homework 2</a>
+        <a href="homework-3.html">Homework 3</a>
+        <a href="homework-4.html">Homework 4</a>
+        <a href="homework-5.html">Homework 5</a>
+        <a href="homework-6.html">Homework 6</a>
+        <a href="homework-7.html">Homework 7</a>
+        <a href="homework-8.html" class="active" aria-current="page">Homework 8</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hw-main">
+
+    <h1>Homework 8 — Correlation and Regression</h1>
+
+    <p class="hw-subtitle">
+      Pearson correlation, least-squares regression,
+      the relationship between regression coefficients
+      and correlation, and the independence theorem.
+    </p>
+
+    <section>
+      <h2>1. Correlation</h2>
+
+      <p>
+        Correlation measures the strength and direction
+        of the linear relationship between two quantitative
+        variables X and Y.
+      </p>
+
+      <p>
+        The Pearson correlation coefficient is defined as:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \rho_{XY} =
+        \frac{\operatorname{Cov}(X,Y)}
+        {\sigma_X\sigma_Y}
+        \]
+      </div>
+
+      <p>
+        For a dataset of n observations, the sample
+        correlation coefficient is:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        r =
+        \frac{
+          \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+        }{
+          \sqrt{
+            \sum_{i=1}^{n}(x_i-\bar{x})^2
+            \sum_{i=1}^{n}(y_i-\bar{y})^2
+          }
+        }
+        \]
+      </div>
+
+      <p>
+        The correlation coefficient satisfies
+        \(-1\leq r\leq 1\).
+        A positive value indicates a positive linear
+        relationship, a negative value indicates a
+        negative linear relationship, and zero indicates
+        no linear correlation.
+      </p>
+
+      <p>
+        Correlation measures linear association,
+        not causation. In particular, zero correlation
+        does not necessarily mean independence.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Relationship Between Correlation and Regression</h2>
+
+      <p>
+        Correlation describes the strength and direction
+        of a linear association, while regression
+        determines the line that best represents the
+        relationship between two variables according
+        to a chosen criterion.
+      </p>
+
+      <p>
+        In simple linear regression, the regression
+        line of Y on X is:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \hat{Y}=a_{Y|X}+b_{Y|X}X
+        \]
+      </div>
+
+      <p>
+        The coefficients a and b are obtained using
+        the ordinary least-squares method, which minimizes
+        the sum of squared residuals:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \min_{a,b}
+        \sum_{i=1}^{n}
+        (y_i-a-bx_i)^2
+        \]
+      </div>
+
+      <p>
+        Differentiating with respect to a and b,
+        setting both derivatives equal to zero,
+        and solving the resulting normal equations gives:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        b_{Y|X}
+        =
+        \frac{
+          \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+        }{
+          \sum_{i=1}^{n}(x_i-\bar{x})^2
+        }
+        \]
+        \[
+        a_{Y|X}=\bar{y}-b_{Y|X}\bar{x}
+        \]
+      </div>
+
+      <p>
+        Similarly, the regression line of X on Y
+        is obtained by minimizing the squared errors
+        in X rather than in Y:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \hat{X}=a_{X|Y}+b_{X|Y}Y
+        \]
+      </div>
+
+      <div class="hw-formula">
+        \[
+        b_{X|Y}
+        =
+        \frac{
+          \sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+        }{
+          \sum_{i=1}^{n}(y_i-\bar{y})^2
+        }
+        \]
+        \[
+        a_{X|Y}=\bar{x}-b_{X|Y}\bar{y}
+        \]
+      </div>
+
+      <p>
+        The two regression lines are generally different
+        because each minimizes squared deviations
+        in a different variable. Both pass through
+        the point \((\bar{x},\bar{y})\).
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Relationship Between r and Regression Coefficients</h2>
+
+      <p>
+        The slopes of the two regression lines
+        are related to Pearson's correlation coefficient:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        b_{Y|X}=r\frac{s_Y}{s_X},
+        \qquad
+        b_{X|Y}=r\frac{s_X}{s_Y}
+        \]
+      </div>
+
+      <p>
+        Multiplying these expressions gives:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        b_{Y|X}b_{X|Y}
+        =
+        r^2
+        \]
+      </div>
+
+      <p>
+        Consequently, the geometric mean of the
+        two regression slopes equals the absolute
+        value of the correlation coefficient:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        |r|=\sqrt{b_{Y|X}b_{X|Y}}
+        \]
+      </div>
+
+      <p>
+        Since both regression slopes have the same
+        sign as the correlation, the signed relationship is:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        r=
+        \operatorname{sign}(b_{Y|X})
+        \sqrt{b_{Y|X}b_{X|Y}}
+        \]
+      </div>
+
+      <p>
+        Thus, the geometric mean equals r directly
+        when the correlation is non-negative.
+        For negative correlation, its sign must be
+        restored. This relationship requires both
+        sample variances to be positive.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Bivariate Dataset</h2>
+
+      <p>
+        Consider a dataset containing two quantitative
+        variables, X and Y. Each row represents
+        one paired observation.
+      </p>
+
+      <div class="hw-experiment">
+        <h3>Dataset input</h3>
+
+        <p>
+          Enter one observation per line, separating
+          the values of X and Y with a comma.
+        </p>
+
+        <label for="dataset" class="hw-small">
+          Observations (X, Y)
+        </label>
+
+        <textarea id="dataset" class="hw-input"
+                  rows="8" spellcheck="false">1,2
+2,3
+3,5
+4,4
+5,6</textarea>
+
+        <div class="hw-controls">
+          <button class="hw-button"
+                  id="calculate" type="button">
+            Calculate
+          </button>
+        </div>
+
+        <p id="dataset-error" class="hw-error"
+           role="alert"></p>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <h2>5. Correlation and Regression Calculations</h2>
+
+      <h3>Dataset</h3>
+
+      <div class="hw-table-wrap" id="dataset-table"></div>
+
+      <h3>Means and centered sums</h3>
+
+      <div class="hw-result" id="summary-result"></div>
+
+      <p>
+        Define the centered sums:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        S_{xx}=\sum_{i=1}^{n}(x_i-\bar{x})^2
+        \]
+        \[
+        S_{yy}=\sum_{i=1}^{n}(y_i-\bar{y})^2
+        \]
+        \[
+        S_{xy}=\sum_{i=1}^{n}
+        (x_i-\bar{x})(y_i-\bar{y})
+        \]
+      </div>
+
+      <h3>Pearson correlation coefficient</h3>
+
+      <div class="hw-result" id="correlation-result"></div>
+
+      <h3>Regression line of Y on X</h3>
+
+      <div class="hw-result" id="regression-y-result"></div>
+
+      <h3>Regression line of X on Y</h3>
+
+      <div class="hw-result" id="regression-x-result"></div>
+    </section>
+
+    <section id="verification-section" hidden>
+      <h2>6. Verification of the Geometric Mean Relationship</h2>
+
+      <p>
+        We verify that the product of the regression
+        slopes equals the square of the Pearson
+        correlation coefficient.
+      </p>
+
+      <div class="hw-result" id="verification-result"></div>
+    </section>
+
+    <section>
+      <h2>7. Proof: Independence Implies Uncorrelation</h2>
+
+      <p>
+        Let X and Y be independent random variables
+        with finite, non-zero variances.
+        By the definition of covariance:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \operatorname{Cov}(X,Y)
+        =
+        E[XY]-E[X]E[Y]
+        \]
+      </div>
+
+      <p>
+        If X and Y are independent, their joint
+        distribution factorizes. In particular,
+        independence implies:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        E[XY]=E[X]E[Y]
+        \]
+      </div>
+
+      <p>
+        Substituting into the covariance formula:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \operatorname{Cov}(X,Y)
+        =
+        E[X]E[Y]-E[X]E[Y]=0
+        \]
+      </div>
+
+      <p>
+        Therefore, the correlation coefficient is:
+      </p>
+
+      <div class="hw-formula">
+        \[
+        \rho_{XY}
+        =
+        \frac{\operatorname{Cov}(X,Y)}
+        {\sigma_X\sigma_Y}
+        =0
+        \]
+      </div>
+
+      <div class="hw-conclusion">
+        <h3>Conclusion</h3>
+
+        <p>
+          Independence implies zero covariance and
+          therefore zero correlation, provided the
+          correlation coefficient is defined.
+        </p>
+
+        <p>
+          The converse is not generally true.
+          For example, let X be uniformly distributed
+          on [-1,1] and let \(Y=X^2\).
+          Then \(E[X]=0\) and \(E[X^3]=0\), so
+          \(\operatorname{Cov}(X,Y)=0\).
+          However, X and Y are dependent because
+          Y is completely determined by X.
+        </p>
+
+        <p>
+          Thus, uncorrelated variables may still
+          have a nonlinear relationship.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Statistics — Homework 8
+  </footer>
+
+</body>
+</html>

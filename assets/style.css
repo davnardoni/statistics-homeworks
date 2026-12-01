@@ -2292,3 +2292,235 @@ body.page-homework-7 [hidden] {
     padding: 15px;
   }
 }
+
+
+/* ==========================================
+   HOMEWORK 7 — CORRELATION AND REGRESSION
+   ========================================== */
+
+body.page-homework-8 .hw-main {
+  max-width: 900px;
+  margin: 45px auto 80px;
+  padding: 0 25px;
+}
+
+body.page-homework-8 .hw-main h1 {
+  font-size: 38px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+body.page-homework-8 .hw-main h2 {
+  margin-top: 45px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #dedede;
+}
+
+body.page-homework-8 .hw-main h3 {
+  margin-top: 28px;
+}
+
+body.page-homework-8 .hw-main p {
+  line-height: 1.85;
+}
+
+body.page-homework-8 .hw-subtitle,
+body.page-homework-8 .hw-small {
+  color: #64748b;
+}
+
+body.page-homework-8 .hw-small {
+  font-size: 14px;
+}
+
+/* Mathematical formulas */
+
+body.page-homework-8 .hw-formula {
+  text-align: center;
+  background: #f2f5f9;
+  border-radius: 5px;
+  padding: 18px;
+  margin: 22px 0;
+  font-size: 18px;
+  color: #263c59;
+  overflow-x: auto;
+}
+
+/* Dataset input */
+
+body.page-homework-8 .hw-experiment {
+  background: #fafbfd;
+  border: 1px solid #dce2ea;
+  border-radius: 7px;
+  padding: 23px;
+  margin: 25px 0;
+}
+
+body.page-homework-8 .hw-experiment h3 {
+  margin-top: 0;
+}
+
+body.page-homework-8 .hw-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 20px 0;
+}
+
+body.page-homework-8 .hw-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #bac5d2;
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+body.page-homework-8 .hw-input:focus-visible {
+  outline: 2px solid #2457a7;
+  outline-offset: 2px;
+}
+
+/* Calculate button */
+
+body.page-homework-8 .hw-button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #263c59;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+body.page-homework-8 .hw-button:hover {
+  background: #3b5c81;
+}
+
+/* Dataset table */
+
+body.page-homework-8 .hw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+body.page-homework-8 .hw-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+body.page-homework-8 .hw-table th,
+body.page-homework-8 .hw-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e5e9;
+  text-align: left;
+}
+
+body.page-homework-8 .hw-table th {
+  background: #f2f5f9;
+  font-weight: 600;
+}
+
+body.page-homework-8 .hw-table td:first-child {
+  font-weight: 600;
+}
+
+/* Numerical results */
+
+body.page-homework-8 .hw-result {
+  margin: 22px 0;
+  padding: 18px;
+  background: #eaf0f8;
+  color: #203d61;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+body.page-homework-8 .hw-result p {
+  margin: 7px 0;
+}
+
+/* Regression equations */
+
+body.page-homework-8 .hw-equation {
+  text-align: center;
+  font-size: 21px;
+  font-weight: 600;
+  color: #263c59;
+  padding: 12px;
+}
+
+/* Verification */
+
+body.page-homework-8 .hw-interpretation {
+  margin-top: 17px !important;
+  padding-top: 12px;
+  border-top: 1px solid #cbd6e5;
+}
+
+/* Conclusion */
+
+body.page-homework-8 .hw-conclusion {
+  margin: 25px 0;
+  padding: 20px;
+  background: #f2f5f9;
+  border-radius: 5px;
+}
+
+body.page-homework-8 .hw-conclusion h3 {
+  margin-top: 0;
+}
+
+/* Errors */
+
+body.page-homework-8 .hw-error {
+  color: #a32222;
+  font-size: 14px;
+}
+
+body.page-homework-8 .hw-error:empty {
+  display: none;
+}
+
+body.page-homework-8 [hidden] {
+  display: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+  body.page-homework-8 .hw-main {
+    padding: 0 18px;
+  }
+
+  body.page-homework-8 .hw-main h1 {
+    font-size: 30px;
+  }
+
+  body.page-homework-8 .hw-experiment {
+    padding: 15px;
+  }
+
+  body.page-homework-8 .hw-formula {
+    font-size: 15px;
+    padding: 16px 10px;
+  }
+
+  body.page-homework-8 .hw-table {
+    font-size: 13px;
+  }
+
+  body.page-homework-8 .hw-equation {
+    font-size: 18px;
+  }
+}
