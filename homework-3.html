@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homework 3 - Statistics</title>
     <link rel="stylesheet" href="assets/style.css">
+  <!-- MathJax for mathematical formulas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
 </head>
 
 <body class="page-homework-3">
@@ -22,6 +35,7 @@
             <a href="homework-6.html">Homework 6</a>
             <a href="homework-7.html">Homework 7</a>
             <a href="homework-8.html">Homework 8</a>
+            <a href="homework-9.html">Homework 9</a>
         </div>
     </nav>
 </header>
@@ -43,9 +57,9 @@
 </p>
 
 <div class="hw-formula">
-    Total score: Sₙ = Σ Xᵢ<br>
-    Average score: Sₙ/n<br>
-    Normalized total: Sₙ/√n
+  \[
+    \begin{aligned}\text{Total score: }&S_n=\sum X_i\\\text{Average score: }&S_n/n\\\text{Normalized total: }&S_n/\sqrt n\end{aligned}
+  \]
 </div>
 
 <h2>2. Probability Models</h2>
@@ -57,8 +71,9 @@
 </p>
 
 <div class="hw-formula">
-    E[Xᵢ] = p,
-    Var(Xᵢ) = p(1 − p)
+  \[
+    E[X_i]=p,\qquad\operatorname{Var}(X_i)=p(1-p)
+  \]
 </div>
 
 <p>
@@ -68,8 +83,9 @@
 </p>
 
 <div class="hw-formula">
-    E[Xᵢ] = 0,
-    Var(Xᵢ) = 1
+  \[
+    E[X_i]=0,\qquad\operatorname{Var}(X_i)=1
+  \]
 </div>
 
 <h2>3. Monte Carlo Simulation</h2>
@@ -165,8 +181,9 @@
 </p>
 
 <div class="hw-formula">
-    Sₙ/n → μ in probability<br>
-    P(|Sₙ/n − μ| &gt; ε) → 0
+  \[
+    \begin{gathered}S_n/n\to\mu\text{ in probability}\\P(|S_n/n-\mu|>\varepsilon)\to0\end{gathered}
+  \]
 </div>
 
 <p>
@@ -182,9 +199,9 @@
 </p>
 
 <div class="hw-formula">
-    Var(Sₙ) = nσ²<br>
-    Var(Sₙ/n) = σ²/n<br>
-    Var(Sₙ/√n) = σ²
+  \[
+    \begin{aligned}\operatorname{Var}(S_n)&=n\sigma^2\\\operatorname{Var}(S_n/n)&=\sigma^2/n\\\operatorname{Var}(S_n/\sqrt n)&=\sigma^2\end{aligned}
+  \]
 </div>
 
 <p>
@@ -198,7 +215,9 @@
 </p>
 
 <div class="hw-formula">
-    (Sₙ − nμ)/(σ√n) ⇒ N(0, 1)
+  \[
+    \frac{S_n-n\mu}{\sigma\sqrt n}\Rightarrow N(0,1)
+  \]
 </div>
 
 <p>

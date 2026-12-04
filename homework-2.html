@@ -7,6 +7,19 @@
 <title>Homework 1.2 - Statistics</title>
 <link href="assets/style.css" rel="stylesheet"/>
 
+  <!-- MathJax for mathematical formulas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
 </head>
 <body class="page-homework-2">
 <header>
@@ -22,6 +35,7 @@
 <a href="homework-6.html">Homework 6</a>
 <a href="homework-7.html">Homework 7</a>
 <a href="homework-8.html">Homework 8</a>
+<a href="homework-9.html">Homework 9</a>
 </div>
 </nav>
 </header>
@@ -136,7 +150,9 @@ wallet derivation paths. For Ethereum, one
 widely used path is:
 </p>
 <div class="hw-formula">
-  m/44'/60'/0'/0/0
+  \[
+    \texttt{m/44'/60'/0'/0/0}
+  \]
 </div>
 <p>
 Here, 44' identifies the BIP-44 purpose,
@@ -157,7 +173,11 @@ Once a private key has been derived, the public
 key is generated through elliptic-curve scalar
 multiplication, as studied in Homework 1:
 </p>
-<div class="hw-formula">Q = kG</div>
+<div class="hw-formula">
+  \[
+    Q=kG
+  \]
+</div>
 <p>
 Ethereum uses the secp256k1 elliptic curve.
 The private key is a scalar, while the public
@@ -185,7 +205,9 @@ Ethereum takes the last 20 bytes, equivalent
 to 160 bits, as the account address.
 </p>
 <div class="hw-formula">
-  Address = last 20 bytes of Keccak-256(Public Key)
+  \[
+    \text{Address}=\text{last 20 bytes of Keccak-256(Public Key)}
+  \]
 </div>
 <p>
 The address is displayed as 40 hexadecimal

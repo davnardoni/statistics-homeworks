@@ -7,6 +7,19 @@
 <title>Homework 1 - Statistics</title>
 <link href="assets/style.css" rel="stylesheet"/>
 
+  <!-- MathJax for mathematical formulas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
 </head>
 <body class="page-homework-1">
 <header>
@@ -22,6 +35,7 @@
 <a href="homework-6.html">Homework 6</a>
 <a href="homework-7.html">Homework 7</a>
 <a href="homework-8.html">Homework 8</a>
+<a href="homework-9.html">Homework 9</a>
 </div>
 </nav>
 </header>
@@ -45,7 +59,11 @@ specifically the secp256k1 elliptic curve.
 In ECC, a public key is generated from a private key
 through an operation called scalar multiplication:
 </p>
-<div class="hw-formula">Q = kG</div>
+<div class="hw-formula">
+  \[
+    Q=kG
+  \]
+</div>
 <p>
 Here, <strong>k</strong> is the private key,
 <strong>G</strong> is a publicly known base point
@@ -87,7 +105,11 @@ finite fields. To make the calculations easier to
 understand, this experiment uses the following
 small elliptic curve:
 </p>
-<div class="hw-formula">y² ≡ x³ + 7 (mod 17)</div>
+<div class="hw-formula">
+  \[
+    y^2\equiv x^3+7\pmod{17}
+  \]
+</div>
 <p>
 The modulus 17 means that all calculations take
 place in the finite field F17, so the coordinates
@@ -100,9 +122,9 @@ We choose the base point <strong>G = (1, 5)</strong>.
 We can verify that this point belongs to the curve:
 </p>
 <div class="hw-formula">
-  5² mod 17 = 8
-  <br/>
-  (1³ + 7) mod 17 = 8
+  \[
+    \begin{gathered}5^2\bmod 17=8\\(1^3+7)\bmod 17=8\end{gathered}
+  \]
 </div>
 <p>
 Since the two expressions are equal, G is a valid
@@ -116,22 +138,26 @@ points with different x coordinates, their sum
 is obtained using a slope λ:
 </p>
 <div class="hw-formula">
-  λ = (y₂ − y₁)(x₂ − x₁)⁻¹ mod 17
+  \[
+    \lambda=(y_2-y_1)(x_2-x_1)^{-1}\bmod 17
+  \]
 </div>
 <p>
 If we add a point to itself, we perform
 <strong>point doubling</strong>, using:
 </p>
 <div class="hw-formula">
-  λ = 3x₁²(2y₁)⁻¹ mod 17
+  \[
+    \lambda=3x_1^2(2y_1)^{-1}\bmod 17
+  \]
 </div>
 <p>
 In both cases, the resulting point has coordinates:
 </p>
 <div class="hw-formula">
-  x₃ = (λ² − x₁ − x₂) mod 17
-  <br/>
-  y₃ = (λ(x₁ − x₃) − y₁) mod 17
+  \[
+    \begin{aligned}x_3&=(\lambda^2-x_1-x_2)\bmod 17\\y_3&=(\lambda(x_1-x_3)-y_1)\bmod 17\end{aligned}
+  \]
 </div>
 <p>
 The inverse symbol refers to a modular
@@ -454,7 +480,11 @@ they are designed for different purposes.
 In particular, elliptic-curve multiplication
 preserves the relation:
 </p>
-<div class="hw-formula">(a + b)G = aG + bG</div>
+<div class="hw-formula">
+  \[
+    (a+b)G=aG+bG
+  \]
+</div>
 <p>
 This algebraic relationship is fundamental
 to elliptic-curve cryptography and digital

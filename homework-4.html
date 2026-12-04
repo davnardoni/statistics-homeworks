@@ -8,6 +8,19 @@
   <title>Homework 4 | Statistics</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/js/homework-4.js" defer></script>
+  <!-- MathJax for mathematical formulas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
 </head>
 
 <body class="page-homework-4">
@@ -25,6 +38,7 @@
         <a href="homework-6.html">Homework 6</a>
         <a href="homework-7.html">Homework 7</a>
         <a href="homework-8.html">Homework 8</a>
+        <a href="homework-9.html">Homework 9</a>
       </div>
     </nav>
   </header>
@@ -61,7 +75,9 @@
       </p>
 
       <div class="hw-formula">
-        μₙ = μₙ₋₁ + (xₙ − μₙ₋₁) / n
+        \[
+          \mu_n=\mu_{n-1}+\frac{x_n-\mu_{n-1}}n
+        \]
       </div>
 
       <p>
@@ -76,7 +92,9 @@
       </p>
 
       <div class="hw-formula">
-        SSₙ = Σᵢ₌₁ⁿ (xᵢ − μₙ)²
+        \[
+          SS_n=\sum_{i=1}^{n}(x_i-\mu_n)^2
+        \]
       </div>
 
       <p>
@@ -84,7 +102,9 @@
       </p>
 
       <div class="hw-formula">
-        SSₙ = Σᵢ₌₁ⁿ⁻¹ (xᵢ − μₙ)² + (xₙ − μₙ)²
+        \[
+          SS_n=\sum_{i=1}^{n-1}(x_i-\mu_n)^2+(x_n-\mu_n)^2
+        \]
       </div>
 
       <p>
@@ -95,8 +115,9 @@
       </p>
 
       <div class="hw-formula">
-        SSₙ = SSₙ₋₁ + (n − 1)(μₙ − μₙ₋₁)²
-        + (xₙ − μₙ)²
+        \[
+          SS_n=SS_{n-1}+(n-1)(\mu_n-\mu_{n-1})^2+(x_n-\mu_n)^2
+        \]
       </div>
 
       <p>
@@ -105,7 +126,9 @@
       </p>
 
       <div class="hw-formula">
-        SSₙ = SSₙ₋₁ + δ²(n − 1)/n
+        \[
+          SS_n=SS_{n-1}+\frac{\delta^2(n-1)}n
+        \]
       </div>
 
       <p>
@@ -114,7 +137,9 @@
       </p>
 
       <div class="hw-formula">
-        SSₙ = SSₙ₋₁ + (xₙ − μₙ₋₁)(xₙ − μₙ)
+        \[
+          SS_n=SS_{n-1}+(x_n-\mu_{n-1})(x_n-\mu_n)
+        \]
       </div>
 
       <h3>4. Recurrence formula for variance</h3>
@@ -124,7 +149,9 @@
       </p>
 
       <div class="hw-formula">
-        s²ₙ = SSₙ / (n − 1), for n ≥ 2
+        \[
+          s_n^2=\frac{SS_n}{n-1},\quad\text{for }n\ge2
+        \]
       </div>
 
       <p>
@@ -132,7 +159,9 @@
       </p>
 
       <div class="hw-formula">
-        s²ₙ = [(n − 2)s²ₙ₋₁ + δ²(n − 1)/n] / (n − 1)
+        \[
+          s_n^2=\frac{(n-2)s_{n-1}^2+\delta^2(n-1)/n}{n-1}
+        \]
       </div>
 
       <p>
@@ -140,7 +169,9 @@
       </p>
 
       <div class="hw-formula">
-        s²ₙ = [(n − 2)/(n − 1)]s²ₙ₋₁ + δ²/n
+        \[
+          s_n^2=\frac{n-2}{n-1}s_{n-1}^2+\frac{\delta^2}n
+        \]
       </div>
 
       <p>
@@ -262,15 +293,21 @@ SS += delta * (x - mean);</code></pre>
       </p>
 
       <div class="hw-formula">
-        X ~ Binomial(10, 0.5)
+        \[
+          X\sim\operatorname{Binomial}(10,0.5)
+        \]
       </div>
 
       <div class="hw-formula">
-        E[X] = μ = 10 × 0.5 = 5
+        \[
+          E[X]=\mu=10\times0.5=5
+        \]
       </div>
 
       <div class="hw-formula">
-        Var(X) = σ² = 10 × 0.5 × 0.5 = 2.5
+        \[
+          \operatorname{Var}(X)=\sigma^2=10\times0.5\times0.5=2.5
+        \]
       </div>
 
       <p>
@@ -279,11 +316,15 @@ SS += delta * (x - mean);</code></pre>
       </p>
 
       <div class="hw-formula">
-        X̄ⱼ = (1/n) Σᵢ₌₁ⁿ Xⱼᵢ
+        \[
+          \bar X_j=\frac1n\sum_{i=1}^n X_{ji}
+        \]
       </div>
 
       <div class="hw-formula">
-        S²ⱼ = (1/(n − 1)) Σᵢ₌₁ⁿ (Xⱼᵢ − X̄ⱼ)²
+        \[
+          S_j^2=\frac1{n-1}\sum_{i=1}^n(X_{ji}-\bar X_j)^2
+        \]
       </div>
 
       <p>
@@ -291,11 +332,15 @@ SS += delta * (x - mean);</code></pre>
       </p>
 
       <div class="hw-formula">
-        Average sample mean = (1/m) Σⱼ₌₁ᵐ X̄ⱼ
+        \[
+          \text{Average sample mean}=\frac1m\sum_{j=1}^m\bar X_j
+        \]
       </div>
 
       <div class="hw-formula">
-        Average sample variance = (1/m) Σⱼ₌₁ᵐ S²ⱼ
+        \[
+          \text{Average sample variance}=\frac1m\sum_{j=1}^m S_j^2
+        \]
       </div>
 
       <h3>2. Simulation parameters</h3>
@@ -453,11 +498,15 @@ SS += delta * (x - mean);</code></pre>
       </p>
 
       <div class="hw-formula">
-        E[X̄] = μ = 5
+        \[
+          E[\bar X]=\mu=5
+        \]
       </div>
 
       <div class="hw-formula">
-        E[S²] = σ² = 2.5
+        \[
+          E[S^2]=\sigma^2=2.5
+        \]
       </div>
 
       <p>
@@ -472,11 +521,15 @@ SS += delta * (x - mean);</code></pre>
       </p>
 
       <div class="hw-formula">
-        Var(X̄) = σ²/n = 2.5/n
+        \[
+          \operatorname{Var}(\bar X)=\frac{\sigma^2}n=\frac{2.5}n
+        \]
       </div>
 
       <div class="hw-formula">
-        SD(X̄) = σ/√n = √(2.5/n)
+        \[
+          \operatorname{SD}(\bar X)=\frac\sigma{\sqrt n}=\sqrt{\frac{2.5}n}
+        \]
       </div>
 
       <p>
@@ -491,7 +544,9 @@ SS += delta * (x - mean);</code></pre>
       </p>
 
       <div class="hw-formula">
-        Var(S²) = [17.5 − ((n − 3)/(n − 1)) × 6.25] / n
+        \[
+          \operatorname{Var}(S^2)=\frac{17.5-\frac{n-3}{n-1}\times6.25}{n}
+        \]
       </div>
 
       <p>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Homework 9 | Statistics</title>
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
+  <script src="assets/js/homework-9.js" defer></script>
+</head>
+
+<body class="page-homework-9">
+
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="homework-1.html">Homework 1.1</a>
+        <a href="homework-2.html">Homework 1.2</a>
+        <a href="homework-2true.html">Homework 2</a>
+        <a href="homework-3.html">Homework 3</a>
+        <a href="homework-4.html">Homework 4</a>
+        <a href="homework-5.html">Homework 5</a>
+        <a href="homework-6.html">Homework 6</a>
+        <a href="homework-7.html">Homework 7</a>
+        <a href="homework-8.html">Homework 8</a>
+        <a href="homework-9.html" class="active" aria-current="page">Homework 9</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hw-main">
+
+    <h1>Homework 9 — Poisson Process and Quadratic Regression</h1>
+
+    <p class="hw-subtitle">
+      Simulation of a Poisson process and analysis
+      of quadratic regression.
+    </p>
+
+
+    <!-- ==========================================
+         EXERCISE 1
+         ========================================== -->
+
+    <section>
+
+      <h2>Exercise 1 — Poisson Process</h2>
+
+      <p>
+        A Poisson process is a stochastic process that
+        describes the occurrence of random events over time.
+        The parameter \(\lambda\) represents the average
+        number of events per unit of time.
+        The process has independent and stationary increments,
+        and the number of events occurring in an interval
+        of length \(t\) follows a Poisson distribution.
+      </p>
+
+      <p>
+        In this exercise, we investigate two quantities:
+        the interarrival time \(W_k\), which is the time
+        between two consecutive events, and the arrival
+        time \(T_k\), which is the total time elapsed
+        before the kth event.
+      </p>
+
+
+      <h3>Theoretical Distribution of Interarrival Times</h3>
+
+      <p>
+        The first interarrival time is greater than \(t\)
+        if no event occurs during the interval \([0,t]\).
+        Using the Poisson probability of observing zero
+        events, we obtain the following survival function:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          P(W_1>t)=P(N(t)=0)=e^{-\lambda t}
+        \]
+      </div>
+
+      <p>
+        The cumulative distribution function is therefore
+        \(1-e^{-\lambda t}\). By differentiating it,
+        we obtain the exponential probability density:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          f_W(t)=\lambda e^{-\lambda t},
+          \qquad t\geq 0
+        \]
+      </div>
+
+      <p>
+        By the strong Markov property of the Poisson process,
+        the process restarts independently after each arrival.
+        Consequently, all interarrival times are independent
+        and identically distributed exponential random
+        variables, with mean \(1/\lambda\) and variance
+        \(1/\lambda^2\).
+      </p>
+
+
+      <h3>Theoretical Distribution of Arrival Times</h3>
+
+      <p>
+        The kth arrival occurs before time \(t\) if and
+        only if at least \(k\) events have occurred by
+        that time. Using the complement of this event,
+        we obtain:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          P(T_k\leq t)
+          =P(N(t)\geq k)
+          =1-e^{-\lambda t}
+          \sum_{j=0}^{k-1}\frac{(\lambda t)^j}{j!}
+        \]
+      </div>
+
+      <p>
+        Differentiating this expression, all intermediate
+        terms cancel, leaving the probability density
+        of a Gamma distribution:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          f_{T_k}(t)=
+          \frac{\lambda^k t^{k-1}e^{-\lambda t}}
+               {(k-1)!},
+          \qquad t\geq 0
+        \]
+      </div>
+
+      <p>
+        This result can also be understood by observing
+        that the kth arrival time is the sum of \(k\)
+        independent exponential interarrival times.
+        Its expected value is therefore \(k/\lambda\),
+        while its variance is \(k/\lambda^2\).
+        When \(k=1\), the Gamma distribution reduces
+        to the exponential distribution.
+      </p>
+
+
+      <h3>Simulation</h3>
+
+      <p>
+        The Poisson process is simulated using inverse
+        transform sampling. Starting from a uniformly
+        distributed random variable \(U_i\), we generate
+        an exponential interarrival time as follows:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          W_i=-\frac{\ln(1-U_i)}{\lambda}
+        \]
+      </div>
+
+      <p>
+        By accumulating these interarrival times, we obtain
+        the successive arrival times of the process.
+        Repeating the simulation allows us to construct
+        empirical distributions and compare them with
+        their theoretical counterparts.
+      </p>
+
+      <div class="hw-experiment">
+
+        <div class="hw-controls">
+
+          <label>
+            Rate λ
+            <input class="hw-input" id="rate"
+                   type="number" min="0.01"
+                   max="100" step="0.1" value="2">
+          </label>
+
+          <label>
+            Arrival index k
+            <input class="hw-input" id="order"
+                   type="number" min="1"
+                   max="50" value="4">
+          </label>
+
+          <label>
+            Number of trajectories
+            <input class="hw-input" id="runs"
+                   type="number" min="100"
+                   max="20000" value="5000">
+          </label>
+
+          <button class="hw-button" id="simulate"
+                  type="button">
+            Run Simulation
+          </button>
+
+        </div>
+
+        <p id="sim-error" class="hw-error"
+           role="alert"></p>
+
+        <h4>Sample Poisson Process — N(t)</h4>
+
+        <canvas id="trajectory"
+                width="800" height="280"></canvas>
+
+        <h4>Interarrival Times — Exponential Distribution</h4>
+
+        <canvas id="waiting"
+                width="800" height="330"></canvas>
+
+        <h4>Arrival Times — Gamma Distribution</h4>
+
+        <canvas id="arrival"
+                width="800" height="330"></canvas>
+
+        <p class="hw-small">
+          Blue bars: empirical probability density.
+          Red line: theoretical probability density.
+        </p>
+
+        <div id="sim-result" class="hw-result"
+             aria-live="polite"></div>
+
+      </div>
+
+
+      <h3>Discussion of the Results</h3>
+
+      <p>
+        The empirical histograms are expected to follow
+        the corresponding theoretical distributions.
+        Interarrival times exhibit the decreasing shape
+        of an exponential distribution, while arrival times
+        follow a Gamma distribution whose shape depends
+        on the arrival index \(k\).
+      </p>
+
+      <p>
+        Increasing the number of trajectories generally
+        improves the agreement between empirical and
+        theoretical results. In particular, the empirical
+        means and variances approach their theoretical
+        values, consistently with the Law of Large Numbers.
+      </p>
+
+      <p>
+        Increasing the rate \(\lambda\) makes events occur
+        more frequently, reducing both arrival and
+        interarrival times on average.
+      </p>
+
+    </section>
+
+
+    <!-- ==========================================
+         EXERCISE 2
+         ========================================== -->
+
+    <section>
+
+      <h2>Exercise 2 — Quadratic Regression</h2>
+
+      <p>
+        In the previous homework, we used linear regression
+        to approximate the relationship between two variables.
+        In this exercise, we replace the straight line with
+        a parabola, allowing the model to capture curved
+        relationships between the observations.
+      </p>
+
+      <div class="hw-formula">
+        \[
+          \hat{y}=a+bx+cx^2
+        \]
+      </div>
+
+      <p>
+        As in linear regression, the coefficients are
+        estimated using the least-squares method, which
+        minimizes the sum of squared differences between
+        observed and predicted values.
+      </p>
+
+      <div class="hw-formula">
+        \[
+          \min_{a,b,c}
+          \sum_{i=1}^{n}(y_i-a-bx_i-cx_i^2)^2
+        \]
+      </div>
+
+      <p>
+        The coefficients can be obtained by setting the
+        partial derivatives of this expression to zero
+        and solving the resulting system of three linear
+        equations. A unique solution exists when the
+        dataset contains at least three distinct values
+        of the independent variable.
+      </p>
+
+
+      <h3>Coefficient of Determination</h3>
+
+      <p>
+        The coefficient of determination measures the
+        proportion of variability in the dependent variable
+        explained by the regression model.
+      </p>
+
+      <div class="hw-formula">
+        \[
+          R^2=
+          1-\frac{\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+                  {\sum_{i=1}^{n}(y_i-\bar{y})^2}
+        \]
+      </div>
+
+      <p>
+        Since quadratic regression includes linear regression
+        as the special case in which \(c=0\), it cannot
+        produce a greater sum of squared residuals when
+        both models are fitted to the same dataset.
+        Consequently, its coefficient of determination
+        is always greater than or equal to that of
+        linear regression.
+      </p>
+
+
+      <h3>Relationship with Pearson Correlation</h3>
+
+      <p>
+        In simple linear regression with an intercept,
+        the coefficient of determination coincides with
+        the square of the Pearson correlation coefficient
+        between the independent and dependent variables,
+        provided that both have nonzero variance.
+      </p>
+
+      <p>
+        This equality does not generally hold for
+        quadratic regression. Pearson correlation measures
+        linear association, whereas quadratic regression
+        can also describe curved relationships.
+        Therefore:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          R^2_{\mathrm{quadratic}}
+          \geq R^2_{\mathrm{linear}}
+          =r_{XY}^2
+        \]
+      </div>
+
+      <p>
+        When the dataset contains at least three distinct
+        values of \(x\), equality holds if and only if
+        the estimated quadratic coefficient \(c\) is zero.
+        In this case, the parabola reduces to a straight
+        line and provides no additional explanatory power.
+        With only two distinct values of \(x\), the
+        quadratic term cannot add independent information,
+        so the two models produce identical fitted values.
+      </p>
+
+      <p>
+        However, if Pearson correlation is calculated
+        between the observed values and the predicted
+        values, rather than between \(X\) and \(Y\),
+        the equality remains valid for quadratic
+        least-squares regression with an intercept:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          R^2=r_{Y,\hat{Y}}^2
+        \]
+      </div>
+
+      <p>
+        This follows from the orthogonality between
+        residuals and fitted values, which implies that
+        the covariance between observed and predicted
+        values equals the variance of the predicted values.
+        The identity requires both variables to have
+        nonzero variance.
+      </p>
+
+
+      <h3>Regression Experiment</h3>
+
+      <p>
+        The following experiment compares linear and
+        quadratic regression on the same dataset.
+        The observations can be modified to investigate
+        how the shape of the data affects the coefficient
+        of determination and Pearson correlation.
+      </p>
+
+      <div class="hw-experiment">
+
+        <label for="dataset">
+          Observations (X,Y), one pair per line:
+        </label>
+
+        <textarea id="dataset" class="hw-input"
+                  rows="7" spellcheck="false">1,2
+2,3
+3,5
+4,4
+5,6</textarea>
+
+        <div class="hw-controls">
+
+          <button class="hw-button" id="calculate">
+            Calculate Regression
+          </button>
+
+          <button class="hw-button" id="parabola">
+            Symmetric Parabola Example
+          </button>
+
+        </div>
+
+        <p id="reg-error" class="hw-error"
+           role="alert"></p>
+
+        <canvas id="regression"
+                width="800" height="380"></canvas>
+
+        <p class="hw-small">
+          Points: observed data.
+          Blue line: linear regression.
+          Red line: quadratic regression.
+        </p>
+
+        <div id="reg-result" class="hw-result"
+             aria-live="polite"></div>
+
+      </div>
+
+
+      <h3>Discussion of the Results</h3>
+
+      <p>
+        A particularly interesting example is the
+        symmetric parabola \(y=x^2\), with observations
+        at \(x=-2,-1,0,1,2\).
+        In this case, the Pearson correlation between
+        \(X\) and \(Y\) is zero because the positive
+        and negative contributions to the covariance
+        cancel each other.
+      </p>
+
+      <p>
+        Nevertheless, quadratic regression fits every
+        observation perfectly, resulting in:
+      </p>
+
+      <div class="hw-formula">
+        \[
+          R^2_{\mathrm{quadratic}}=1,
+          \qquad r_{XY}^2=0
+        \]
+      </div>
+
+      <p>
+        This example demonstrates that a zero Pearson
+        correlation does not necessarily imply the absence
+        of a relationship between two variables.
+        Quadratic regression can capture nonlinear
+        relationships that linear regression fails to
+        represent.
+      </p>
+
+      <p>
+        In conclusion, the coefficient of determination
+        evaluates the goodness of fit of the regression
+        model, while Pearson correlation measures the
+        strength of linear association. The two quantities
+        are therefore not generally equivalent in
+        quadratic regression.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Statistics - Academic Year 2026/2027
+  </footer>
+
+</body>
+</html>

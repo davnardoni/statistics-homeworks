@@ -7,6 +7,19 @@
 <title>Homework 2 - Statistics</title>
 <link href="assets/style.css" rel="stylesheet"/>
 
+  <!-- MathJax for mathematical formulas -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
 </head>
 <body class="page-homework-2true">
 <!-- NAVIGATION -->
@@ -23,6 +36,7 @@
 <a href="homework-6.html">Homework 6</a>
 <a href="homework-7.html">Homework 7</a>
 <a href="homework-8.html">Homework 8</a>
+<a href="homework-9.html">Homework 9</a>
 </div>
 </nav>
 </header>
@@ -53,11 +67,9 @@ Its interactive demonstration used a much smaller
 educational curve:
 </p>
 <div class="hw-formula">
-    y² = x³ + 7 (mod 17)
-    <br/>
-    G = (1, 5)
-    <br/>
-    d ∈ {1, 2, ..., 8}
+  \[
+    \begin{gathered}y^2=x^3+7\pmod{17}\\G=(1,5)\\d\in\{1,2,\ldots,8\}\end{gathered}
+  \]
 </div>
 <p>
 We reuse this small curve to make the encryption and
@@ -73,7 +85,9 @@ The recipient generates a private scalar d and its corresponding
 public key Q:
 </p>
 <div class="hw-formula">
-    Q = dG
+  \[
+    Q=dG
+  \]
 </div>
 <p>
 The sender uses the recipient's public key and selects
@@ -81,9 +95,9 @@ an ephemeral scalar r.
 The following two elliptic-curve points are computed:
 </p>
 <div class="hw-formula">
-    R = rG
-    <br/>
-    S = rQ
+  \[
+    \begin{gathered}R=rG\\S=rQ\end{gathered}
+  \]
 </div>
 <p>
 The point R can be transmitted publicly. The point S
@@ -95,7 +109,9 @@ The recipient uses the private key d to reconstruct
 the same shared point:
 </p>
 <div class="hw-formula">
-    S = dR = d(rG) = r(dG) = rQ
+  \[
+    S=dR=d(rG)=r(dG)=rQ
+  \]
 </div>
 <p>
 In our toy implementation, each plaintext byte is XORed
@@ -103,9 +119,9 @@ with a deterministic mask generated from the coordinates
 of S. Decryption applies the same XOR operation again.
 </p>
 <div class="hw-formula">
-    Cᵢ = Mᵢ XOR mask(S, i)
-    <br/>
-    Mᵢ = Cᵢ XOR mask(S, i)
+  \[
+    \begin{aligned}C_i&=M_i\oplus\operatorname{mask}(S,i)\\M_i&=C_i\oplus\operatorname{mask}(S,i)\end{aligned}
+  \]
 </div>
 <p>
 This mask is intentionally simple and insecure.
@@ -158,9 +174,9 @@ For an alphabet containing 26 letters, encryption
 and decryption can be expressed as:
 </p>
 <div class="hw-formula">
-    Eₖ(x) = (x + k) mod 26
-    <br/>
-    Dₖ(y) = (y − k) mod 26
+  \[
+    \begin{aligned}E_k(x)&=(x+k)\bmod 26\\D_k(y)&=(y-k)\bmod 26\end{aligned}
+  \]
 </div>
 <p>
 Unlike the elliptic-curve construction, Caesar is
@@ -274,7 +290,9 @@ distribution matches the expected English frequencies.
 We use the chi-square statistic:
 </p>
 <div class="hw-formula">
-    χ²(k) = Σ [ (Oᵢ(k) − Npᵢ)² / (Npᵢ) ]
+  \[
+    \chi^2(k)=\sum_i\frac{(O_i(k)-Np_i)^2}{Np_i}
+  \]
 </div>
 <p>
 Here, Oᵢ(k) is the observed frequency count of letter i
@@ -364,14 +382,18 @@ scheme.
 The attacker knows the public key:
 </p>
 <div class="hw-formula">
-    Q = dG
+  \[
+    Q=dG
+  \]
 </div>
 <p>
 Because d can only take values from 1 to 8,
 the attacker can simply calculate:
 </p>
 <div class="hw-formula">
-    G, 2G, 3G, ..., 8G
+  \[
+    G,2G,3G,\ldots,8G
+  \]
 </div>
 <p>
 The candidate matching Q reveals the private
@@ -380,7 +402,9 @@ can compute the shared point using the
 transmitted ephemeral public point R:
 </p>
 <div class="hw-formula">
-    S = dR
+  \[
+    S=dR
+  \]
 </div>
 <p>
 The attacker can then reconstruct the byte mask
